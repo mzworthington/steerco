@@ -3,9 +3,9 @@ import { BrandReveal } from '../components/BrandReveal';
 import {
   SITE_DESCRIPTION,
   SITE_NAME,
+  SITE_FEATURES,
   SITE_ORIGIN,
   SITE_SLUG,
-  SITE_SUPPORTING,
   SITE_TAGLINE,
 } from '../siteConfig';
 
@@ -26,9 +26,19 @@ export function HomePage() {
       <div className="hero-inner">
         <BrandReveal className="items-start" wordmarkAs="h1" wordmarkClassName="hero-brand" />
         <p className="hero-lead">{SITE_TAGLINE}</p>
-        <p className="hero-supporting text-ink-muted mt-4 max-w-xl text-base leading-relaxed sm:text-lg">
-          {SITE_SUPPORTING}
-        </p>
+        <section className="hero-model" aria-labelledby="workspace-features-heading">
+          <h2 id="workspace-features-heading" className="hero-model-heading">
+            In the workspace
+          </h2>
+          <dl>
+            {SITE_FEATURES.map((item) => (
+              <div key={item.title}>
+                <dt>{item.title}</dt>
+                <dd>{item.body}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
         <div className="hero-actions">
           <a href="/workspace" className="btn-primary">
             Open workspace

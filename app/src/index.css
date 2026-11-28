@@ -131,6 +131,7 @@
     .coming-soon-lead,
     .hero-lead,
     .hero-supporting,
+    .hero-model,
     .hero-actions {
       animation: none !important;
       opacity: 1;
@@ -260,6 +261,27 @@
 
   .hero-supporting {
     animation: fade-up 0.7s ease-out 1.5s both;
+  }
+
+  .hero-model {
+    @apply mt-8 w-full max-w-3xl;
+    animation: fade-up 0.7s ease-out 1.52s both;
+  }
+
+  .hero-model-heading {
+    @apply text-ink mb-3 text-sm font-semibold tracking-wide;
+  }
+
+  .hero-model dl {
+    @apply grid gap-4 sm:grid-cols-3;
+  }
+
+  .hero-model dt {
+    @apply text-ink text-sm font-semibold;
+  }
+
+  .hero-model dd {
+    @apply text-ink-muted mt-1 text-sm leading-relaxed;
   }
 
   .hero-snippets {
