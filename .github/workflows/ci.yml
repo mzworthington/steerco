@@ -126,4 +126,4 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ steps.cloudflare-account.outputs.id }}
-          command: pages deploy app/dist --project-name=${{ vars.PULUMI_PAGES_PROJECT_NAME || 'steerco' }}
+          command: pages deploy app/dist --project-name=${{ steps.cloudflare-account.outputs.pages-project }}
