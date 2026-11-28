@@ -26,6 +26,7 @@ minimumReleaseAgeExclude:
   - js-yaml
   - '@puppeteer/browsers'
   - qs
+  - get-uri
 
 # Dependabot / transitive security pins (dev-tooling only).
 overrides:
@@ -60,3 +61,7 @@ overrides:
   # through @rollup/plugin-node-resolve.
   deepmerge: file:vendor/deepmerge
   source-map-js: '>=1.2.2'
+  # GHSA-5pm8-86m8-9m6r: an MLSD fact named __proto__ crashes Client.list().
+  # pac-proxy-agent pins get-uri 8.0.1, which still depends on basic-ftp ^5.3.1.
+  get-uri: 8.0.2
+  basic-ftp: '>=6.2.4'

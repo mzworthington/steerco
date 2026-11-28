@@ -29,6 +29,26 @@ describe('pnpm lockfile Dependabot security pins', () => {
     expect(lockfilePackageVersions(lockfile, 'extract-zip')).toEqual([]);
   });
 
+  it('resolves basic-ftp past the MLSD __proto__ fact crash', () => {
+    const versions = lockfilePackageVersions(lockfile, 'basic-ftp');
+
+    expect(versions.length).toBeGreaterThan(0);
+    expect(
+      versions.every((version) => isAtLeast(version, '6.2.4')),
+      `basic-ftp resolved ${versions.join(', ')}`,
+    ).toBe(true);
+  });
+
+  it('resolves get-uri to the release that depends on patched basic-ftp', () => {
+    const versions = lockfilePackageVersions(lockfile, 'get-uri');
+
+    expect(versions.length).toBeGreaterThan(0);
+    expect(
+      versions.every((version) => isAtLeast(version, '8.0.2')),
+      `get-uri resolved ${versions.join(', ')}`,
+    ).toBe(true);
+  });
+
   it('resolves qs past the Express query-string DoS releases', () => {
     const versions = lockfilePackageVersions(lockfile, 'qs');
 
