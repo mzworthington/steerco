@@ -1,5 +1,55 @@
 # Changelog
 
+## 2026-11-29
+
+### 🐛 Bug Fixes
+
+- Avoid super-linear peer suffix regex in lockfile versions
+
+### 🧰 Maintenance & Dependencies
+
+- *(deps)* Bump the npm-minor-patch group
+- *(deps)* Bump the npm-minor-patch group in /app with 11 updates
+- *(deps-dev)* Bump @testing-library/jest-dom in /app
+
+## 2026-11-28
+
+### ⚙️ Refactoring & Performance
+
+- Call setup-cloudflare-hosting on PATH
+- Deploy Pages from hosting.yaml
+- *(init)* Share one product customizer (MZW-197)
+
+### 🧰 Maintenance & Dependencies
+
+- *(deps)* Update get-uri and basic-ftp versions in pnpm lockfiles
+- Share template-family verify workflow (MZW-200)
+
+### 📚 Documentation
+
+- Point hosting bootstrap comments at the shared command
+- Homepage copy
+
+## 2026-11-27
+
+### 🐛 Bug Fixes
+
+- Commit Cloudflare account and zone ids (MZW-195)
+- Read the Cloudflare account id from hosting.yaml (MZW-195)
+
+## 2026-11-24
+
+### 🧰 Maintenance & Dependencies
+
+- *(deps)* Bump @xyflow/react from 12.12.1 to 13.0.2 in /app
+
+## 2026-11-22
+
+### 🧰 Maintenance & Dependencies
+
+- *(deps)* Bump the npm-minor-patch group in /app with 12 updates
+- *(deps)* Bump the npm-minor-patch group
+
 ## 2026-11-15
 
 ### 🧰 Maintenance & Dependencies
