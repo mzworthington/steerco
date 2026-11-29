@@ -90,6 +90,22 @@
           },
           "default": []
         },
+        "estateReports": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/estateReport"
+          },
+          "default": [],
+          "description": "Fixture AdviceLens estate reports joined to bets through funded system refs"
+        },
+        "qualityLoopCounts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/qualityLoopCount"
+          },
+          "default": [],
+          "description": "Fixture open quality-loop ticket counts joined the same way as estate reports"
+        },
         "topologyEvents": {
           "type": "array",
           "items": {
@@ -378,6 +394,14 @@
         },
         "kind": {
           "$ref": "#/$defs/betKind"
+        },
+        "fundedSystems": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/fundedSystem"
+          },
+          "default": [],
+          "description": "Systems this bet funds. entityRef is an ArchLens ref."
         }
       }
     },
@@ -597,6 +621,143 @@
         "relationshipKey": {
           "type": "string",
           "description": "fromTeamId::toTeamId - links back to the relationship this event describes"
+        }
+      }
+    },
+    "fundedSystem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entityRef",
+        "name"
+      ],
+      "properties": {
+        "entityRef": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "estateRecommendation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rank",
+        "title",
+        "entityRef"
+      ],
+      "properties": {
+        "rank": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entityRef": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "estateSla": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entityRef",
+        "name",
+        "actual",
+        "target",
+        "attainmentPercent"
+      ],
+      "properties": {
+        "entityRef": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "actual": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1
+        },
+        "attainmentPercent": {
+          "type": "number",
+          "description": "Share of the target attained. Lower is worse."
+        }
+      }
+    },
+    "estateReport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "sourceUrl"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceUrl": {
+          "type": "string",
+          "minLength": 1
+        },
+        "recommendations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/estateRecommendation"
+          },
+          "default": []
+        },
+        "slas": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/estateSla"
+          },
+          "default": []
+        }
+      }
+    },
+    "qualityLoopCount": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "openCount",
+        "listUrl"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entityRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "default": []
+        },
+        "openCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "listUrl": {
+          "type": "string",
+          "minLength": 1
         }
       }
     }

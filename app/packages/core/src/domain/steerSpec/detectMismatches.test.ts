@@ -191,6 +191,7 @@ describe('detectSteerSpecMismatches', () => {
         status: 'on_track' as const,
         fundedTeamIds: ['team_storefront'],
         metricIds: [],
+        fundedSystems: [],
       },
       {
         id: 'bet_extra_2',
@@ -201,6 +202,7 @@ describe('detectSteerSpecMismatches', () => {
         status: 'proposed' as const,
         fundedTeamIds: ['team_storefront'],
         metricIds: [],
+        fundedSystems: [],
       },
     ];
     const mismatches = detectSteerSpecMismatches({

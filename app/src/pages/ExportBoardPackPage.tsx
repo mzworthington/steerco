@@ -8,6 +8,7 @@ import {
   type BoardPackSectionId,
   type BoardPackSelection,
 } from '../application/presentBoardPack';
+import type { BetEvidenceStack as BetEvidenceStackModel } from '../application/presentBetEvidence';
 import { useWorkspaceSession } from '../workspace/WorkspaceSession';
 import { PageHeader } from '../components/PageHeader';
 
@@ -200,6 +201,16 @@ export function ExportBoardPackPage() {
               </section>
             ) : null}
 
+            {preview.betEvidence ? (
+              <section className="export-preview-section" data-testid="export-section-bet-evidence">
+                <p className="export-preview-pillar">Invest</p>
+                <h3>Evidence on funded bets</h3>
+                {preview.betEvidence.map((stack) => (
+                  <BetEvidenceExport key={stack.betId} stack={stack} />
+                ))}
+              </section>
+            ) : null}
+
             {preview.organisation ? (
               <section className="export-preview-section" data-testid="export-section-organisation">
                 <p className="export-preview-pillar">Work</p>
@@ -281,5 +292,59 @@ export function ExportBoardPackPage() {
         </div>
       </div>
     </section>
+  );
+}
+
+function BetEvidenceExport({ stack }: { stack: BetEvidenceStackModel }) {
+  return (
+    <div className="export-preview-block">
+      <h4>{stack.betTitle}</h4>
+      {stack.recommendations ? (
+        <>
+          <p>
+            <strong>Top recommendations</strong>
+          </p>
+          <ol>
+            {stack.recommendations.items.map((item) => (
+              <li key={`${item.rank}-${item.title}`}>
+                {item.rank}. {item.title} ({item.systemName})
+              </li>
+            ))}
+          </ol>
+          <p>
+            <a href={stack.recommendations.href} target="_blank" rel="noreferrer">
+              {stack.recommendations.linkName}
+            </a>
+          </p>
+          <p className="export-preview-muted">{stack.recommendations.href}</p>
+        </>
+      ) : null}
+      {stack.worstSla ? (
+        <>
+          <p>
+            <strong>Worst SLA.</strong> {stack.worstSla.sentence}
+          </p>
+          <p>
+            <a href={stack.worstSla.href} target="_blank" rel="noreferrer">
+              {stack.worstSla.linkName}
+            </a>
+          </p>
+          <p className="export-preview-muted">{stack.worstSla.href}</p>
+        </>
+      ) : null}
+      {stack.qualityLoops ? (
+        <>
+          <p>
+            <strong>Open quality-loop tickets.</strong> {stack.qualityLoops.countLabel}
+          </p>
+          <p>
+            <a href={stack.qualityLoops.href} target="_blank" rel="noreferrer">
+              {stack.qualityLoops.linkName}
+            </a>
+          </p>
+          <p className="export-preview-muted">{stack.qualityLoops.href}</p>
+        </>
+      ) : null}
+    </div>
   );
 }

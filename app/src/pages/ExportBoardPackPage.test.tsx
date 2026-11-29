@@ -53,6 +53,15 @@ describe('ExportBoardPackPage', () => {
 
     expect(screen.getByTestId('export-board-pack-page')).toBeTruthy();
     expect(screen.getByTestId('export-section-decisions').textContent).toMatch(/loyalty/i);
+    const investEvidence = screen.getByTestId('export-section-bet-evidence');
+    expect(investEvidence.textContent).toMatch(/Invest/);
+    expect(investEvidence.textContent).toMatch(/Shared fulfilment spine/);
+    expect(investEvidence.textContent).toMatch(/4 open/);
+    expect(
+      screen
+        .getByRole('link', { name: 'Open top recommendations in ArchLens' })
+        .getAttribute('href'),
+    ).toBe('https://archlens.example/estates/northwind-fulfilment');
     expect(screen.getByTestId('export-section-organisation')).toBeTruthy();
     expect(screen.getAllByText('Invest').length).toBeGreaterThan(0);
     expect(screen.getAllByText('Work').length).toBeGreaterThan(0);

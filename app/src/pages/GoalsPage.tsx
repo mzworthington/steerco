@@ -6,6 +6,7 @@ import {
   type GoalSection,
   type GoalsModel,
 } from '../application/presentGoals';
+import { presentBetEvidence } from '../application/presentBetEvidence';
 import { lvtPath, parseLvtPath } from '../application/lvtRoutes';
 import {
   applyAddBet,
@@ -16,6 +17,7 @@ import {
   type InitiativeDraft,
 } from '../application/presentLvtChildren';
 import { presentValueTree, type ValueTreeGraphNode } from '../application/presentValueTree';
+import { BetEvidenceStack } from '../components/bets/BetEvidenceStack';
 import { LvtAddChildForm } from '../components/lvt/LvtAddChildForm';
 import { LvtEditModal } from '../components/lvt/LvtEditModal';
 import { useWorkspaceSession } from '../workspace/WorkspaceSession';
@@ -136,6 +138,9 @@ export function GoalsPage() {
           node={selectedNode}
           vision={tree.vision}
           model={model}
+          evidence={
+            selectedNode.kind === 'bet' ? presentBetEvidence(session.spec, selectedNode.id) : null
+          }
           onEdit={() => setEditOpen(true)}
           onOpenNode={openNode}
           onAddGoal={addGoal}
@@ -166,6 +171,7 @@ type SelectedNodeDetailProps = {
   node: ValueTreeGraphNode;
   vision: string;
   model: GoalsModel;
+  evidence: ReturnType<typeof presentBetEvidence>;
   onEdit: () => void;
   onOpenNode: (kind: ValueTreeGraphNode['kind'], id: string) => void;
   onAddGoal: (draft: GoalDraft) => { ok: true } | { ok: false; error: string };
@@ -180,6 +186,7 @@ function SelectedNodeDetail({
   node,
   vision,
   model,
+  evidence,
   onEdit,
   onOpenNode,
   onAddGoal,
@@ -221,6 +228,7 @@ function SelectedNodeDetail({
       onEdit={onEdit}
       onOpenNode={onOpenNode}
       onAddInitiative={node.kind === 'bet' ? (draft) => onAddInitiative(node.id, draft) : undefined}
+      evidence={evidence}
     />
   );
 }
@@ -496,12 +504,14 @@ function TreeNodeDetail({
   onEdit,
   onOpenNode,
   onAddInitiative,
+  evidence,
 }: {
   node: ValueTreeGraphNode;
   vision: string;
   onEdit: () => void;
   onOpenNode: (kind: ValueTreeGraphNode['kind'], id: string) => void;
   onAddInitiative?: (draft: InitiativeDraft) => { ok: true } | { ok: false; error: string };
+  evidence: ReturnType<typeof presentBetEvidence>;
 }) {
   return (
     <article className="goals-section" data-testid={`goals-${node.kind}-detail`}>
@@ -525,6 +535,10 @@ function TreeNodeDetail({
         </div>
         <EditButton onEdit={onEdit} />
       </div>
+
+      {evidence ? (
+        <BetEvidenceStack stack={evidence} headingLevel="h3" idPrefix="goals-bet-evidence" />
+      ) : null}
 
       {node.measures.length > 0 ? (
         <section className="goals-node-measures" data-testid="goals-node-measures">

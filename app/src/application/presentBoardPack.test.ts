@@ -49,4 +49,36 @@ describe('presentBoardPack', () => {
     expect(withoutOrg.pillars.some((pillar) => pillar.id === 'work')).toBe(false);
     expect(withoutOrg.decisionNotes?.length).toBeGreaterThan(0);
   });
+
+  it('places funded-bet evidence cards under Invest and omits them when Invest is unchecked', () => {
+    const opened = openWorkspaceFromYaml(sampleYaml);
+    expect(opened.ok).toBe(true);
+    if (!opened.ok) return;
+
+    const selection = defaultBoardPackSelection();
+    const full = buildBoardPackPreview(opened.value, selection);
+    expect(full.betEvidence?.map((stack) => stack.betTitle)).toEqual(['Shared fulfilment spine']);
+    expect(full.betEvidence?.[0]?.recommendations?.linkName).toBe(
+      'Open top recommendations in ArchLens',
+    );
+    expect(full.betEvidence?.[0]?.qualityLoops?.openCount).toBe(4);
+    expect(full.pillars.find((pillar) => pillar.id === 'invest')?.sections).toEqual([
+      'steering',
+      'goals',
+    ]);
+
+    const goalsOnly = buildBoardPackPreview(opened.value, {
+      ...selection,
+      steering: false,
+    });
+    expect(goalsOnly.betEvidence?.[0]?.betId).toBe('bet_fulfilil');
+
+    const withoutInvest = buildBoardPackPreview(opened.value, {
+      ...selection,
+      steering: false,
+      goals: false,
+    });
+    expect(withoutInvest.betEvidence).toBeNull();
+    expect(withoutInvest.pillars.some((pillar) => pillar.id === 'invest')).toBe(false);
+  });
 });

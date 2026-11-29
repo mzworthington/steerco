@@ -79,6 +79,11 @@ spec:
       fundingStance: explore
       kind: capability
       valueRank: 2
+      fundedSystems:
+        - entityRef: component:northwind/fulfilment-api
+          name: Fulfilment API
+        - entityRef: component:northwind/inventory-service
+          name: Inventory service
     - id: bet_loyalty
       outcomeId: out_promise
       title: Loyalty ledger unification
@@ -2126,6 +2131,40 @@ spec:
       metricId: met_pos_uptime
       source: sample
       note: Synthetic POS uptime for the Stores domain bet
+  estateReports:
+    - id: estate_fulfilment
+      sourceUrl: https://archlens.example/estates/northwind-fulfilment
+      recommendations:
+        - rank: 1
+          title: Split order promise from inventory so the spine can ship without a shared release
+          entityRef: component:northwind/fulfilment-api
+        - rank: 2
+          title: Give inventory its own deploy so warehouse changes stop waiting on the spine
+          entityRef: component:northwind/inventory-service
+        - rank: 3
+          title: Stop sharing a database between promise and stock reads
+          entityRef: component:northwind/fulfilment-api
+        - rank: 4
+          title: Record the shared release train as a known constraint
+          entityRef: component:northwind/fulfilment-api
+      slas:
+        - entityRef: component:northwind/fulfilment-api
+          name: Order promise availability
+          actual: 97.1%
+          target: 99.5%
+          attainmentPercent: 97.6
+        - entityRef: component:northwind/inventory-service
+          name: Stock read latency
+          actual: 180ms
+          target: 100ms
+          attainmentPercent: 55.6
+  qualityLoopCounts:
+    - id: loops_fulfilment
+      entityRefs:
+        - component:northwind/fulfilment-api
+        - component:northwind/inventory-service
+      openCount: 4
+      listUrl: https://linear.example/quality-loops/northwind-fulfilment
   topologyEvents:
     - id: evt_storefront_capacity
       at: 2026-04-01
