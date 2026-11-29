@@ -160,4 +160,4 @@ Planned additive fields (Slice 3): ~~`groupings[]`~~ / ~~`platformScope`~~ / ~~`
 | SteerBet overlay | Out | Always OK - SteerCo-owned kind |
 | GitHub team | In | `externalRefs: [{ system: github, id: org/team }]` |
 | Entra group | In | `externalRefs: [{ system: entra, id: objectId }]` |
-| ArchLens entityRef | Out/In | Deferred - no SteerSpec field yet; suite stays separate products |
+| ArchLens entityRef | Out/In | `bets[].fundedSystems[].entityRef` plus fixture `estateReports[]` / `qualityLoopCounts[]`. Cards deep-link out. No OAuth and no write-back. |

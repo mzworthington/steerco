@@ -2,6 +2,7 @@ import type { SteerSpec } from '@steerco/core';
 import { trimAffixRuns } from '../text/trimAffixRuns';
 import { presentDecisionNotes, type DecisionNoteCard } from './presentDecisionNotes';
 import { presentEvidence, type EvidenceCard } from './presentEvidence';
+import { presentFundedBetEvidence, type BetEvidenceStack } from './presentBetEvidence';
 import { presentOrganisation, type OrganisationModel } from './presentOrganisation';
 import { presentGoals, type GoalSection } from './presentGoals';
 import { presentSteeringOverview, type SteeringOverviewModel } from './presentSteeringOverview';
@@ -41,6 +42,7 @@ export type BoardPackPreview = {
   > | null;
   decisionNotes: DecisionNoteCard[] | null;
   evidence: EvidenceCard[] | null;
+  betEvidence: BetEvidenceStack[] | null;
 };
 
 export type BoardPackModel = {
@@ -141,6 +143,9 @@ export function buildBoardPackPreview(
     : null;
   const decisionNotes = selection.decisionNotes ? presentDecisionNotes(spec).notes : null;
   const evidence = selection.evidence ? presentEvidence(spec).cards : null;
+  const fundedBetEvidence =
+    selection.steering || selection.goals ? presentFundedBetEvidence(spec) : [];
+  const betEvidence = fundedBetEvidence.length > 0 ? fundedBetEvidence : null;
 
   const pillarDefs: Array<{
     id: BoardPackPillar;
@@ -188,6 +193,7 @@ export function buildBoardPackPreview(
     organisation,
     decisionNotes,
     evidence,
+    betEvidence,
   };
 }
 

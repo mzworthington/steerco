@@ -13,6 +13,8 @@ export type SteerSpecDiffSection =
   | 'relationships'
   | 'decisionNotes'
   | 'evidence'
+  | 'estateReports'
+  | 'qualityLoopCounts'
   | 'initiatives'
   | 'products';
 
@@ -126,6 +128,22 @@ export function diffSteerSpec(baseline: SteerSpec, working: SteerSpec): SteerSpe
     working.spec.evidence,
     (item) => item.id,
     (item) => item.note?.trim() || item.id,
+  );
+  diffById(
+    changes,
+    'estateReports',
+    baseline.spec.estateReports ?? [],
+    working.spec.estateReports ?? [],
+    (item) => item.id,
+    (item) => item.id,
+  );
+  diffById(
+    changes,
+    'qualityLoopCounts',
+    baseline.spec.qualityLoopCounts ?? [],
+    working.spec.qualityLoopCounts ?? [],
+    (item) => item.id,
+    (item) => `${item.openCount} open`,
   );
   diffById(
     changes,

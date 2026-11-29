@@ -39,6 +39,52 @@ test.describe('Slice 1 critical journey', () => {
     await expect(page.getByText(/^Invest$/).first()).toBeVisible();
   });
 
+  test('funded bet cites fixture evidence and a bet without it still opens a judgment', async ({
+    page,
+  }) => {
+    await page.goto('/workspace?preview=1');
+    await page.getByRole('button', { name: /start from sample/i }).click();
+    await expect(page.getByTestId('steering-overview')).toBeVisible();
+
+    await page.goto('/workspace/lvt/bet/bet_fulfilil');
+    await expect(page.getByTestId('goals-bet-detail')).toBeVisible();
+    const recommendations = page.getByRole('link', {
+      name: 'Open top recommendations in ArchLens',
+    });
+    const sla = page.getByRole('link', { name: 'Open worst SLA in ArchLens' });
+    const loops = page.getByRole('link', { name: 'Open quality-loop tickets' });
+    await expect(recommendations).toBeVisible();
+    await expect(sla).toBeVisible();
+    await expect(loops).toBeVisible();
+    await expect(page.getByText('4 open')).toBeVisible();
+    await recommendations.focus();
+    await page.keyboard.press('Tab');
+    await expect(sla).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(loops).toBeFocused();
+
+    await page.goto('/workspace/export');
+    const investEvidence = page.getByTestId('export-section-bet-evidence');
+    await expect(investEvidence).toBeVisible();
+    await expect(investEvidence).toContainText('Invest');
+    await expect(investEvidence).toContainText('Shared fulfilment spine');
+    await expect(
+      investEvidence.getByRole('link', { name: 'Open worst SLA in ArchLens' }),
+    ).toBeVisible();
+
+    await page.goto('/workspace/lvt/bet/bet_loyalty');
+    await expect(page.getByTestId('goals-bet-detail')).toBeVisible();
+    await expect(page.getByTestId('bet-evidence-stack')).toHaveCount(0);
+    await page.getByTestId('lvt-edit').click();
+    await expect(page.getByLabel('Kill criteria')).toBeVisible();
+    await expect(page.getByTestId('bet-detail').getByTestId('bet-evidence-stack')).toHaveCount(0);
+    await page.getByRole('button', { name: /^close$/i }).click();
+
+    await page.getByRole('link', { name: /decision notes/i }).click();
+    await expect(page.getByTestId('decision-notes-page')).toBeVisible();
+    await expect(page.getByRole('textbox', { name: /^title$/i })).toHaveValue(/loyalty ledger/i);
+  });
+
   test('executive routes are axe-clean', async ({ page }) => {
     await page.goto('/workspace?preview=1');
     await page.getByRole('button', { name: /start from sample/i }).click();
@@ -47,6 +93,7 @@ test.describe('Slice 1 critical journey', () => {
     const routes = [
       '/workspace/steering',
       '/workspace/lvt',
+      '/workspace/lvt/bet/bet_fulfilil',
       '/workspace/evidence',
       '/workspace/organisation',
       '/workspace/decisions',

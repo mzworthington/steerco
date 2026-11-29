@@ -214,5 +214,7 @@ describe('serializeSteerSpec round-trip', () => {
     expect(second.value.spec.relationships).toEqual(first.value.spec.relationships);
     expect(second.value.spec.decisionNotes).toEqual(first.value.spec.decisionNotes);
     expect(second.value.spec.evidence).toEqual(first.value.spec.evidence);
+    expect(second.value.spec.estateReports).toEqual(first.value.spec.estateReports);
+    expect(second.value.spec.qualityLoopCounts).toEqual(first.value.spec.qualityLoopCounts);
   });
 });

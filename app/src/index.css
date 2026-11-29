@@ -1048,6 +1048,46 @@
     @apply text-ink text-sm font-semibold tracking-wide uppercase;
   }
 
+  .bet-evidence-stack {
+    @apply border-line mt-8 rounded-xl border bg-white px-5 py-5;
+  }
+
+  .bet-evidence-list {
+    @apply mt-4 space-y-5;
+  }
+
+  .bet-evidence-card-title {
+    @apply text-ink text-sm font-semibold;
+  }
+
+  .bet-evidence-ranked {
+    @apply mt-2 space-y-3 text-sm;
+
+    li {
+      @apply flex flex-col;
+    }
+  }
+
+  .bet-evidence-rank {
+    @apply text-ocean font-semibold;
+  }
+
+  .bet-evidence-system {
+    @apply text-ink-muted;
+  }
+
+  .bet-evidence-sentence {
+    @apply text-ink mt-2 text-sm leading-relaxed;
+  }
+
+  .bet-evidence-count {
+    @apply text-ink mt-2 text-2xl font-semibold tracking-tight;
+  }
+
+  .bet-evidence-link {
+    @apply text-ocean focus-visible:ring-ocean mt-3 inline-flex min-h-11 items-center text-sm font-semibold underline-offset-2 hover:underline focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none;
+  }
+
   .bet-detail-field {
     @apply mt-3 block w-full;
   }

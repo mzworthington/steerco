@@ -18,6 +18,8 @@ const SECTION_LABELS: Record<SteerSpecDiffSection, string> = {
   relationships: 'Relationships',
   decisionNotes: 'Decision notes',
   evidence: 'Evidence',
+  estateReports: 'Estate reports',
+  qualityLoopCounts: 'Quality-loop tickets',
   initiatives: 'Initiatives',
   products: 'Products',
 };
@@ -74,6 +76,8 @@ function groupSections(changes: SteerSpecEntityChange[]): WorkspaceDiffSectionMo
     'relationships',
     'decisionNotes',
     'evidence',
+    'estateReports',
+    'qualityLoopCounts',
   ];
   const sections: WorkspaceDiffSectionModel[] = [];
   for (const section of order) {

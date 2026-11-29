@@ -597,7 +597,7 @@ SteerCo utilises and aligns to Eric Evans’ Domain-Driven Design. It does **not
 - [ ] MoS leading vs lagging label (Technical mode / schema docs)
 - [ ] Fractal zoom on org view (grouping → members)
 - [x] **Topology timeline view ([F13](./prds/F13-topology-timeline.md))** - capacity deltas + relationship spans; deep-dive scrubber (org view keeps lightweight as-of)
-- [ ] ArchLens suite link deferred (no SteerSpec field yet)
+- [x] ArchLens suite link on a funded bet: fixture estate report and quality-loop count, deep link out (no OAuth, no write-back)
 - [ ] Narrative tie-in: AI gains without topology redesign stall in bottlenecks (press / docs only until evidence exists)
 - [x] Technical mode ([F12](./prds/F12-technical-mode.md)): Steer tree, topology fitness + write-back policy, EDGE / DDD / TT vocabulary bridge
 - [x] Catalog-file import & merge ([F11](./prds/F11-import-merge.md)) without OAuth; never proposes Group YAML

@@ -115,6 +115,41 @@ describe('GoalsPage', () => {
     expect(screen.queryByTestId('bet-detail-modal')).toBeNull();
   });
 
+  it('shows fixture evidence cards when a funded bet is opened', () => {
+    const opened = openWorkspaceFromYaml(sampleYaml);
+    expect(opened.ok).toBe(true);
+    if (!opened.ok) return;
+
+    seedSession(opened.value);
+    renderGoals('/workspace/lvt/bet/bet_fulfilil');
+
+    expect(screen.getByTestId('goals-bet-detail')).toBeTruthy();
+    expect(
+      screen.getByRole('link', { name: 'Open top recommendations in ArchLens' }),
+    ).toHaveAttribute('href', 'https://archlens.example/estates/northwind-fulfilment');
+    expect(screen.getByRole('link', { name: 'Open worst SLA in ArchLens' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Open quality-loop tickets' })).toHaveAttribute(
+      'href',
+      'https://linear.example/quality-loops/northwind-fulfilment',
+    );
+    expect(
+      screen.getByTestId('bet-evidence-stack').querySelector('input, textarea, select'),
+    ).toBeNull();
+  });
+
+  it('omits the evidence stack for a bet with no fixture report or ticket count', () => {
+    const opened = openWorkspaceFromYaml(sampleYaml);
+    expect(opened.ok).toBe(true);
+    if (!opened.ok) return;
+
+    seedSession(opened.value);
+    renderGoals('/workspace/lvt/bet/bet_loyalty');
+
+    expect(screen.getByTestId('goals-bet-detail')).toBeTruthy();
+    expect(screen.queryByTestId('bet-evidence-stack')).toBeNull();
+    expect(screen.getByTestId('lvt-edit')).toBeTruthy();
+  });
+
   it('edits a goal measure through the Edit modal', async () => {
     const user = userEvent.setup();
     const opened = openWorkspaceFromYaml(sampleYaml);

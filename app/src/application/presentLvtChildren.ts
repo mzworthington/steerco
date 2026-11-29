@@ -133,6 +133,7 @@ export function applyAddBet(
             horizon: draft.horizon.trim() || undefined,
             fundingStance: draft.fundingStance ?? undefined,
             kind: draft.kind ?? undefined,
+            fundedSystems: [],
           },
         ],
       },

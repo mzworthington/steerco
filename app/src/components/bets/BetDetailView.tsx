@@ -13,7 +13,9 @@ import {
   type BetDetailModel,
   type BetDetailStatus,
 } from '../../application/presentBetDetail';
+import { presentBetEvidence } from '../../application/presentBetEvidence';
 import { useWorkspaceSession } from '../../workspace/WorkspaceSession';
+import { BetEvidenceStack } from './BetEvidenceStack';
 import { BetWhoDeliversPanel } from './BetWhoDeliversPanel';
 
 type EditState = {
@@ -99,6 +101,10 @@ export function BetDetailView({
 
   const model = useMemo(
     () => (session ? presentBetDetail(session.spec, betId) : null),
+    [session, betId],
+  );
+  const evidence = useMemo(
+    () => (session ? presentBetEvidence(session.spec, betId) : null),
     [session, betId],
   );
 
@@ -285,6 +291,10 @@ export function BetDetailView({
           </select>
         </label>
       </header>
+
+      {evidence ? (
+        <BetEvidenceStack stack={evidence} headingLevel="h2" idPrefix="bet-detail-evidence" />
+      ) : null}
 
       <div className="bet-detail-sections">
         <section className="bet-detail-card" aria-labelledby="bet-success-heading">

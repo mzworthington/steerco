@@ -149,10 +149,11 @@ ELSE
 ### 9. Integration with ArchLens (data only)
 
 ```text
-Bet.systems[] → archlens entityRef (optional)
+Bet.fundedSystems[].entityRef → ArchLens entity
+estateReports[] and qualityLoopCounts[] join on those refs
 ```
 
-SteerCo never embeds ArchLens canvas. Deep link out is sufficient.
+SteerCo never embeds ArchLens canvas. Sample fixtures deep-link out. Live OAuth stays out of scope.
 
 ### 10. Quality gates
 

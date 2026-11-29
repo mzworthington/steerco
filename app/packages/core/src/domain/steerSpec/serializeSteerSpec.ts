@@ -18,6 +18,8 @@ export function serializeSteerSpec(doc: SteerSpec): string {
       relationships: doc.spec.relationships,
       decisionNotes: doc.spec.decisionNotes,
       evidence: doc.spec.evidence,
+      estateReports: doc.spec.estateReports,
+      qualityLoopCounts: doc.spec.qualityLoopCounts,
       topologyEvents: doc.spec.topologyEvents,
       initiatives: doc.spec.initiatives,
       products: doc.spec.products,

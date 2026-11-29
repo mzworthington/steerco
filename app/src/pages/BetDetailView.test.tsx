@@ -46,10 +46,10 @@ function seedSession(spec: Parameters<typeof sessionWithBaseline>[0], label = 's
   );
 }
 
-function renderBetDetail() {
+function renderBetDetail(betId = 'bet_loyalty') {
   return render(
     <WorkspaceSessionProvider>
-      <BetDetailView betId="bet_loyalty" layout="modal" />
+      <BetDetailView betId={betId} layout="modal" />
     </WorkspaceSessionProvider>,
   );
 }
@@ -176,5 +176,52 @@ describe('BetDetailView', () => {
     await user.click(screen.getByRole('button', { name: 'Save' }));
 
     expect(screen.getByText(/give this bet a short name/i)).toBeTruthy();
+  });
+
+  it('shows read-only evidence cards and keyboard-named outbound links for a funded bet', async () => {
+    const user = userEvent.setup();
+    const opened = openWorkspaceFromYaml(sampleYaml);
+    expect(opened.ok).toBe(true);
+    if (!opened.ok) return;
+
+    seedSession(opened.value);
+    renderBetDetail('bet_fulfilil');
+
+    const stack = screen.getByTestId('bet-evidence-stack');
+    expect(stack.querySelector('input, textarea, select')).toBeNull();
+    expect(screen.getByText(/stock read latency on inventory service is 180ms/i)).toBeTruthy();
+    expect(screen.getByText('4 open')).toBeTruthy();
+    expect(screen.getByLabelText('Kill criteria')).toBeTruthy();
+
+    const recommendations = screen.getByRole('link', {
+      name: 'Open top recommendations in ArchLens',
+    });
+    const sla = screen.getByRole('link', { name: 'Open worst SLA in ArchLens' });
+    const loops = screen.getByRole('link', { name: 'Open quality-loop tickets' });
+    expect(recommendations.getAttribute('href')).toBe(
+      'https://archlens.example/estates/northwind-fulfilment',
+    );
+    expect(loops.getAttribute('href')).toBe(
+      'https://linear.example/quality-loops/northwind-fulfilment',
+    );
+
+    recommendations.focus();
+    await user.tab();
+    expect(sla).toHaveFocus();
+    await user.tab();
+    expect(loops).toHaveFocus();
+  });
+
+  it('leaves a bet without fixtures free of the evidence stack', () => {
+    const opened = openWorkspaceFromYaml(sampleYaml);
+    expect(opened.ok).toBe(true);
+    if (!opened.ok) return;
+
+    seedSession(opened.value);
+    renderBetDetail('bet_loyalty');
+
+    expect(screen.queryByTestId('bet-evidence-stack')).toBeNull();
+    expect(screen.getByLabelText('Kill criteria')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Save' })).toBeTruthy();
   });
 });

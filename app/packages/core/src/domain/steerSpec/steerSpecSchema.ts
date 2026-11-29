@@ -70,6 +70,14 @@ const outcomeSchema = z
   })
   .strict();
 
+/** ArchLens entity this bet funds. Display name is for the steering card, not a catalog. */
+const fundedSystemSchema = z
+  .object({
+    entityRef: z.string().min(1),
+    name: z.string().min(1),
+  })
+  .strict();
+
 const betSchema = z
   .object({
     id: z.string().min(1),
@@ -90,6 +98,11 @@ const betSchema = z
     kind: betKindSchema.optional(),
     /** Dense portfolio stack rank (1 = highest priority). Optional; UI reorders via stack moves. */
     valueRank: z.number().int().positive().optional(),
+    /**
+     * Systems this bet funds. `entityRef` is an ArchLens ref.
+     * Read-only evidence cards join on these refs. SteerCo does not edit the advice.
+     */
+    fundedSystems: z.array(fundedSystemSchema).default([]),
   })
   .strict();
 
@@ -248,6 +261,46 @@ const evidenceSchema = z
   })
   .strict();
 
+const estateRecommendationSchema = z
+  .object({
+    /** Stored rank from the estate report. SteerCo does not re-rank. */
+    rank: z.number().int().positive(),
+    title: z.string().min(1),
+    entityRef: z.string().min(1),
+  })
+  .strict();
+
+const estateSlaSchema = z
+  .object({
+    entityRef: z.string().min(1),
+    name: z.string().min(1),
+    actual: z.string().min(1),
+    target: z.string().min(1),
+    /** Share of the target attained. Lower is worse. */
+    attainmentPercent: z.number(),
+  })
+  .strict();
+
+/** Fixture AdviceLens estate report. Cards deep-link out; SteerCo does not own the model. */
+const estateReportSchema = z
+  .object({
+    id: z.string().min(1),
+    sourceUrl: z.string().min(1),
+    recommendations: z.array(estateRecommendationSchema).default([]),
+    slas: z.array(estateSlaSchema).default([]),
+  })
+  .strict();
+
+/** Fixture count of open Waykit quality-loop tickets. The list stays outside SteerCo. */
+const qualityLoopCountSchema = z
+  .object({
+    id: z.string().min(1),
+    entityRefs: z.array(z.string().min(1)).default([]),
+    openCount: z.number().int().nonnegative(),
+    listUrl: z.string().min(1),
+  })
+  .strict();
+
 const metadataSchema = z
   .object({
     name: z
@@ -277,6 +330,10 @@ const specSchema = z
     relationships: z.array(relationshipSchema).default([]),
     decisionNotes: z.array(decisionNoteSchema).default([]),
     evidence: z.array(evidenceSchema).default([]),
+    /** Fixture AdviceLens estate reports. Joined to bets through funded system refs. */
+    estateReports: z.array(estateReportSchema).default([]),
+    /** Fixture open quality-loop ticket counts. Joined the same way as estate reports. */
+    qualityLoopCounts: z.array(qualityLoopCountSchema).default([]),
     topologyEvents: z.array(topologyEventSchema).default([]),
     /** Thin slices under bets - narrative toward MoS, never a dual backlog. */
     initiatives: z.array(initiativeSchema).default([]),
