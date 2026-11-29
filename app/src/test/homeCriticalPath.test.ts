@@ -46,6 +46,21 @@ function isIdentStart(char: string | undefined): boolean {
   return (code >= 65 && code <= 90) || (code >= 97 && code <= 122) || char === '_' || char === '$';
 }
 
+/** Next index after a comment or quote, or null when `index` is code. */
+function skipCommentOrString(source: string, index: number): number | null {
+  const char = source[index];
+  if (char === '/' && source[index + 1] === '/') {
+    const nextLine = source.indexOf('\n', index);
+    return nextLine === -1 ? source.length : nextLine + 1;
+  }
+  if (char === '/' && source[index + 1] === '*') {
+    const end = source.indexOf('*/', index + 2);
+    return end === -1 ? source.length : end + 2;
+  }
+  if (char === "'" || char === '"' || char === '`') return skipQuoted(source, index);
+  return null;
+}
+
 function skipWhitespaceAndComments(source: string, index: number): number {
   let i = index;
   while (i < source.length) {
@@ -54,17 +69,10 @@ function skipWhitespaceAndComments(source: string, index: number): number {
       i += 1;
       continue;
     }
-    if (char === '/' && source[i + 1] === '/') {
-      const nextLine = source.indexOf('\n', i);
-      i = nextLine === -1 ? source.length : nextLine + 1;
-      continue;
-    }
-    if (char === '/' && source[i + 1] === '*') {
-      const end = source.indexOf('*/', i + 2);
-      i = end === -1 ? source.length : end + 2;
-      continue;
-    }
-    break;
+    if (char !== '/') break;
+    const skipped = skipCommentOrString(source, i);
+    if (skipped === null) break;
+    i = skipped;
   }
   return i;
 }
@@ -113,21 +121,12 @@ function statementEnd(source: string, index: number): number {
   let i = index;
   let depth = 0;
   while (i < source.length) {
+    const skipped = skipCommentOrString(source, i);
+    if (skipped !== null) {
+      i = skipped;
+      continue;
+    }
     const char = source[i];
-    if (char === '/' && source[i + 1] === '/') {
-      const nextLine = source.indexOf('\n', i);
-      i = nextLine === -1 ? source.length : nextLine + 1;
-      continue;
-    }
-    if (char === '/' && source[i + 1] === '*') {
-      const end = source.indexOf('*/', i + 2);
-      i = end === -1 ? source.length : end + 2;
-      continue;
-    }
-    if (char === "'" || char === '"' || char === '`') {
-      i = skipQuoted(source, i);
-      continue;
-    }
     if (char === '(' || char === '{' || char === '[') depth += 1;
     if (char === ')' || char === '}' || char === ']') depth = Math.max(0, depth - 1);
     if (char === ';' && depth === 0) return i + 1;
@@ -160,21 +159,12 @@ function specifiers(filePath: string): string[] {
   let i = 0;
   let depth = 0;
   while (i < source.length) {
+    const skipped = skipCommentOrString(source, i);
+    if (skipped !== null) {
+      i = skipped;
+      continue;
+    }
     const char = source[i];
-    if (char === '/' && source[i + 1] === '/') {
-      const nextLine = source.indexOf('\n', i);
-      i = nextLine === -1 ? source.length : nextLine + 1;
-      continue;
-    }
-    if (char === '/' && source[i + 1] === '*') {
-      const end = source.indexOf('*/', i + 2);
-      i = end === -1 ? source.length : end + 2;
-      continue;
-    }
-    if (char === "'" || char === '"' || char === '`') {
-      i = skipQuoted(source, i);
-      continue;
-    }
     if (char === '{') {
       depth += 1;
       i += 1;

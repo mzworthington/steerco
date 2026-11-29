@@ -15,6 +15,16 @@ function jsYamlIsPatched(version: string): boolean {
   return true;
 }
 
+function expectMinimumVersion(lockfile: string, name: string, minimum: string): void {
+  const versions = lockfilePackageVersions(lockfile, name);
+
+  expect(versions.length, name).toBeGreaterThan(0);
+  expect(
+    versions.every((version) => isAtLeast(version, minimum)),
+    `${name} resolved ${versions.join(', ')}`,
+  ).toBe(true);
+}
+
 describe('pnpm lockfile Dependabot security pins', () => {
   const lockfile = readAppLockfile();
 
@@ -30,30 +40,15 @@ describe('pnpm lockfile Dependabot security pins', () => {
   });
 
   it('resolves basic-ftp past the MLSD __proto__ fact crash', () => {
-    const versions = lockfilePackageVersions(lockfile, 'basic-ftp');
-
-    expect(versions.length).toBeGreaterThan(0);
-    expect(
-      versions.every((version) => isAtLeast(version, '6.2.4')),
-      `basic-ftp resolved ${versions.join(', ')}`,
-    ).toBe(true);
+    expectMinimumVersion(lockfile, 'basic-ftp', '6.2.4');
   });
 
   it('resolves get-uri to the release that depends on patched basic-ftp', () => {
-    const versions = lockfilePackageVersions(lockfile, 'get-uri');
-
-    expect(versions.length).toBeGreaterThan(0);
-    expect(
-      versions.every((version) => isAtLeast(version, '8.0.2')),
-      `get-uri resolved ${versions.join(', ')}`,
-    ).toBe(true);
+    expectMinimumVersion(lockfile, 'get-uri', '8.0.2');
   });
 
   it('resolves qs past the Express query-string DoS releases', () => {
-    const versions = lockfilePackageVersions(lockfile, 'qs');
-
-    expect(versions.length).toBeGreaterThan(0);
-    expect(versions.every((version) => isAtLeast(version, '6.16.0'))).toBe(true);
+    expectMinimumVersion(lockfile, 'qs', '6.16.0');
   });
 
   it('resolves the October 2026 transitive advisories', () => {
