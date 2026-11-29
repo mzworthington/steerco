@@ -17,7 +17,7 @@ import {
   NavDrawerToggle,
   useNavDrawerEffects,
 } from '../components/NavDrawerChrome';
-import { DOC_SLUGS, findDocPage } from '../docs/pages';
+import { DOC_SLUGS, findDocPage, publishedDocSlug } from '../docs/pages';
 import { splitDocsMarkdown } from '../docs/presentDocsMarkdown';
 import { resolveDocsHref } from '../docs/resolveDocsHref';
 import { useLgUp } from '../hooks/useMediaQuery';
@@ -45,10 +45,11 @@ function hrefForDocSlug(slug: string): string {
 export function DocsPage() {
   const [, params] = useRoute('/docs/*');
   const slug = params?.['*'] ?? '';
-  const page = findDocPage(slug);
-  const fromSlug = page.slug || 'overview';
-  const activeHref = hrefForDocSlug(fromSlug);
-  const { frontmatter, body } = splitDocsMarkdown(page.markdown);
+  const publishedSlug = publishedDocSlug(slug);
+  const page = publishedSlug === undefined ? undefined : findDocPage(publishedSlug);
+  const fromSlug = page?.slug || 'overview';
+  const activeHref = page ? hrefForDocSlug(fromSlug) : `/docs/${slug}`;
+  const { frontmatter, body } = splitDocsMarkdown(page?.markdown ?? '');
   const [navOpen, setNavOpen] = useState(false);
   const desktop = useLgUp();
   const drawerOpen = desktop || navOpen;
@@ -93,7 +94,12 @@ export function DocsPage() {
       />
 
       <div className="docs-content">
-        {page.slug === 'design-system' ? (
+        {publishedSlug === undefined ? (
+          <div className="prose-docs">
+            <h1 tabIndex={0}>This page is missing</h1>
+            <p>This address is not a published document.</p>
+          </div>
+        ) : page?.slug === 'design-system' ? (
           <DesignSystemPage />
         ) : (
           <div className="prose-docs">
