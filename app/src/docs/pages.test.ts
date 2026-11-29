@@ -37,20 +37,27 @@ describe('docs navigation', () => {
   });
 
   it('registers the product guide', () => {
-    expect(findDocPage('product-guide').title).toBe('Product guide');
-    expect(findDocPage('product-guide').markdown).toContain('# Product guide');
+    expect(findDocPage('product-guide')?.title).toBe('Product guide');
+    expect(findDocPage('product-guide')?.markdown).toContain('# Product guide');
   });
 });
 
 describe('ADR docs pages', () => {
   it('registers the ADR index and individual ADRs', () => {
-    expect(findDocPage('adrs').title).toBe('ADRs');
+    expect(findDocPage('adrs')?.title).toBe('ADRs');
     expect(DOC_SLUGS.has('adrs/0002-tech-stack')).toBe(true);
     expect(DOC_SLUGS.has('adrs/0006-steerspec-name-and-kinded-refs')).toBe(true);
     expect(DOC_SLUGS.has('adrs/0007-mermaid-docs-react-flow-product-graphs')).toBe(true);
+    expect(DOC_SLUGS.has('adrs/0008-domain-stream-team-coplanar-lenses')).toBe(true);
+    expect(DOC_SLUGS.has('adrs/0009-steerspec-persistence-indexeddb')).toBe(true);
+    expect(DOC_SLUGS.has('adrs/0010-backstage-group-export-writeback')).toBe(true);
+    expect(findDocPage('roadmap.md')).toBeNull();
+    expect(findDocPage('adrs/0001-cloudflare-pages-pulumi-wrangler.md')?.slug).toBe(
+      'adrs/0001-cloudflare-pages-pulumi-wrangler',
+    );
     const page = findDocPage('adrs/0002-tech-stack');
-    expect(page.markdown).toContain('status: Accepted');
-    expect(page.markdown).toContain('# 0002. Tech stack for SteerCo');
+    expect(page?.markdown).toContain('status: Accepted');
+    expect(page?.markdown).toContain('# 0002. Tech stack for SteerCo');
   });
 
   it('resolves relative ADR links from the index', () => {

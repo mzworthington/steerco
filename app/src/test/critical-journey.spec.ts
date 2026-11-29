@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 test.describe('Slice 1 critical journey', () => {
   test.beforeEach(async ({ page }) => {
@@ -180,5 +180,72 @@ test.describe('Slice 1 critical journey', () => {
     await page.getByRole('button', { name: /clear planned change/i }).click();
     await page.getByLabel('As-of date').fill('2026-12-01');
     await expect(page.getByTestId('organisation-overload')).toHaveCount(0);
+  });
+});
+
+test.describe('docs decisions', () => {
+  // The docs column fades in. Axe samples that opacity as a lighter color.
+  const settledDocs =
+    '.docs-content, .docs-content * { animation: none !important; opacity: 1 !important; }';
+
+  async function openDocs(page: Page, path: string) {
+    await page.goto(path);
+    await page.addStyleTag({ content: settledDocs });
+  }
+
+  test('opens ADR 0010 from the index without a markdown address', async ({ page }) => {
+    await openDocs(page, '/docs/adrs');
+    const decision = page.getByRole('link', { name: '0010', exact: true });
+    await decision.focus();
+    await expect(decision).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/\/docs\/adrs\/0010-backstage-group-export-writeback$/);
+    await expect(
+      page.getByRole('heading', {
+        level: 1,
+        name: '0010. Export Backstage Group definitions and contribute to Backstage graph',
+      }),
+    ).toBeVisible();
+    await page.addStyleTag({ content: settledDocs });
+
+    const opened = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+    expect(opened.violations, 'axe violations on ADR 0010').toEqual([]);
+
+    await openDocs(page, '/docs/adrs/0010-backstage-group-export-writeback.md');
+    await expect(page).toHaveURL(/\/docs\/adrs\/0010-backstage-group-export-writeback$/);
+    await expect(
+      page.getByRole('heading', {
+        level: 1,
+        name: '0010. Export Backstage Group definitions and contribute to Backstage graph',
+      }),
+    ).toBeVisible();
+  });
+
+  test('opens ADR 0001 from the index instead of the overview', async ({ page }) => {
+    await openDocs(page, '/docs/adrs');
+    const decision = page.getByRole('link', { name: '0001', exact: true });
+    await decision.focus();
+    await expect(decision).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/\/docs\/adrs\/0001-cloudflare-pages-pulumi-wrangler$/);
+    await expect(
+      page.getByRole('heading', {
+        level: 1,
+        name: '0001. Cloudflare Pages static hosting with Pulumi and Wrangler',
+      }),
+    ).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'SteerCo' })).toHaveCount(0);
+  });
+
+  test('says an unpublished address is missing', async ({ page }) => {
+    await openDocs(page, '/docs/roadmap.md');
+    const missing = page.getByRole('heading', { level: 1, name: 'This page is missing' });
+    await expect(missing).toBeVisible();
+    await expect(missing).toBeFocused();
+    await expect(page.getByRole('heading', { level: 1, name: 'SteerCo' })).toHaveCount(0);
+    await expect(page.getByText(/steering workspace/i)).toHaveCount(0);
+
+    const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+    expect(results.violations, 'axe violations on missing doc').toEqual([]);
   });
 });

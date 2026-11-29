@@ -52,6 +52,84 @@ describe('DocsPage design system', () => {
   });
 });
 
+describe('DocsPage decision links', () => {
+  it('opens ADR 0010 from the index without a markdown address', () => {
+    window.history.replaceState({}, '', '/docs/adrs');
+    render(<DocsPage />);
+
+    const decision = screen.getByRole('link', { name: /^0010$/ });
+    const href = decision.getAttribute('href');
+    expect(href).toBe('/docs/adrs/0010-backstage-group-export-writeback');
+    expect(href?.endsWith('.md')).toBe(false);
+    decision.focus();
+    expect(decision).toHaveFocus();
+
+    cleanup();
+    window.history.replaceState({}, '', href ?? '/');
+    render(<DocsPage />);
+
+    expect(
+      screen.getByRole('heading', {
+        level: 1,
+        name: '0010. Export Backstage Group definitions and contribute to Backstage graph',
+      }),
+    ).toBeTruthy();
+    expect(screen.queryByRole('heading', { level: 1, name: 'SteerCo' })).toBeNull();
+  });
+
+  it('opens ADR 0001 from the index instead of the overview', () => {
+    window.history.replaceState({}, '', '/docs/adrs');
+    render(<DocsPage />);
+
+    const decision = screen.getByRole('link', { name: /^0001$/ });
+    const href = decision.getAttribute('href');
+    expect(href).toBe('/docs/adrs/0001-cloudflare-pages-pulumi-wrangler');
+    expect(href?.endsWith('.md')).toBe(false);
+    decision.focus();
+    expect(decision).toHaveFocus();
+
+    cleanup();
+    window.history.replaceState({}, '', href ?? '/');
+    render(<DocsPage />);
+
+    expect(
+      screen.getByRole('heading', {
+        level: 1,
+        name: '0001. Cloudflare Pages static hosting with Pulumi and Wrangler',
+      }),
+    ).toBeTruthy();
+    expect(screen.queryByRole('heading', { level: 1, name: 'SteerCo' })).toBeNull();
+    expect(screen.queryByText(/steering workspace/i)).toBeNull();
+  });
+});
+
+describe('DocsPage missing documents', () => {
+  it('says an unpublished address is missing instead of showing the overview', () => {
+    window.history.replaceState({}, '', '/docs/roadmap.md');
+    render(<DocsPage />);
+
+    const missing = screen.getByRole('heading', { level: 1, name: 'This page is missing' });
+    expect(missing).toHaveFocus();
+    expect(screen.queryByRole('heading', { level: 1, name: 'SteerCo' })).toBeNull();
+    expect(screen.queryByText(/steering workspace/i)).toBeNull();
+  });
+
+  it('opens a published decision when the address still ends in .md', async () => {
+    window.history.replaceState({}, '', '/docs/adrs/0010-backstage-group-export-writeback.md');
+    render(<DocsPage />);
+
+    expect(
+      await screen.findByRole('heading', {
+        level: 1,
+        name: '0010. Export Backstage Group definitions and contribute to Backstage graph',
+      }),
+    ).toBeTruthy();
+    expect(window.location.pathname).toBe('/docs/adrs/0010-backstage-group-export-writeback');
+    expect(screen.queryByRole('heading', { level: 1, name: 'This page is missing' })).toBeNull();
+    expect(screen.queryByRole('heading', { level: 1, name: 'SteerCo' })).toBeNull();
+  });
+});
+
 describe('DocsPage mobile navigation', () => {
   it('opens the documentation drawer from the mobile bar', async () => {
     const user = userEvent.setup();

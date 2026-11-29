@@ -4,12 +4,13 @@ import {
   lazy,
   Suspense,
   useEffect,
+  useRef,
   useState,
   type ReactNode,
 } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { useRoute } from 'wouter';
+import { Redirect, useRoute } from 'wouter';
 import { DocsFrontmatterMeta } from '../components/DocsFrontmatterMeta';
 import { DocsSidebar } from '../components/DocsSidebar';
 import {
@@ -21,6 +22,7 @@ import { DOC_SLUGS, findDocPage } from '../docs/pages';
 import { splitDocsMarkdown } from '../docs/presentDocsMarkdown';
 import { resolveDocsHref } from '../docs/resolveDocsHref';
 import { useLgUp } from '../hooks/useMediaQuery';
+import { trimAffixRuns } from '../text/trimAffixRuns';
 import { DesignSystemPage } from './DesignSystemPage';
 
 const MermaidPreview = lazy(() =>
@@ -42,13 +44,35 @@ function hrefForDocSlug(slug: string): string {
   return slug === '' || slug === 'overview' ? '/docs' : `/docs/${slug}`;
 }
 
+function MissingDoc() {
+  const headingRef = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    headingRef.current?.focus();
+  }, []);
+
+  return (
+    <section className="prose-docs" aria-labelledby="missing-doc-title">
+      <h1
+        id="missing-doc-title"
+        ref={headingRef}
+        tabIndex={-1}
+        className="focus:ring-ocean w-fit rounded-sm focus:ring-2 focus:ring-offset-2 focus:outline-none"
+      >
+        This page is missing
+      </h1>
+      <p>That address is not a published document.</p>
+    </section>
+  );
+}
+
 export function DocsPage() {
   const [, params] = useRoute('/docs/*');
   const slug = params?.['*'] ?? '';
   const page = findDocPage(slug);
-  const fromSlug = page.slug || 'overview';
-  const activeHref = hrefForDocSlug(fromSlug);
-  const { frontmatter, body } = splitDocsMarkdown(page.markdown);
+  const fromSlug = page ? page.slug || 'overview' : '';
+  const activeHref = page ? hrefForDocSlug(fromSlug) : '';
+  const { frontmatter, body } = splitDocsMarkdown(page?.markdown ?? '');
   const [navOpen, setNavOpen] = useState(false);
   const desktop = useLgUp();
   const drawerOpen = desktop || navOpen;
@@ -68,6 +92,10 @@ export function DocsPage() {
   });
 
   const closeNav = () => setNavOpen(false);
+  const requested = trimAffixRuns(slug, '/');
+  if (page && requested !== page.slug) {
+    return <Redirect to={hrefForDocSlug(page.slug)} />;
+  }
 
   return (
     <article className="docs-layout" data-testid="docs">
@@ -93,7 +121,9 @@ export function DocsPage() {
       />
 
       <div className="docs-content">
-        {page.slug === 'design-system' ? (
+        {page === null ? (
+          <MissingDoc />
+        ) : page.slug === 'design-system' ? (
           <DesignSystemPage />
         ) : (
           <div className="prose-docs">

@@ -16,6 +16,9 @@ import adr0004 from '../../../docs/ADRs/0004-suite-relationship-archlens.md?raw'
 import adr0005 from '../../../docs/ADRs/0005-provider-teams-reference-only.md?raw';
 import adr0006 from '../../../docs/ADRs/0006-steerspec-name-and-kinded-refs.md?raw';
 import adr0007 from '../../../docs/ADRs/0007-mermaid-docs-react-flow-product-graphs.md?raw';
+import adr0008 from '../../../docs/ADRs/0008-domain-stream-team-coplanar-lenses.md?raw';
+import adr0009 from '../../../docs/ADRs/0009-steerspec-persistence-indexeddb.md?raw';
+import adr0010 from '../../../docs/ADRs/0010-backstage-group-export-writeback.md?raw';
 import { trimAffixRuns } from '../text/trimAffixRuns';
 import { titleFromMarkdown } from './presentDocsMarkdown';
 
@@ -59,6 +62,9 @@ const ADR_PAGES: DocPage[] = [
   adrPage('0005-provider-teams-reference-only', adr0005),
   adrPage('0006-steerspec-name-and-kinded-refs', adr0006),
   adrPage('0007-mermaid-docs-react-flow-product-graphs', adr0007),
+  adrPage('0008-domain-stream-team-coplanar-lenses', adr0008),
+  adrPage('0009-steerspec-persistence-indexeddb', adr0009),
+  adrPage('0010-backstage-group-export-writeback', adr0010),
 ];
 
 const TOP_LEVEL: DocPage[] = [
@@ -112,7 +118,11 @@ export function docsNavSections(): DocNavSection[] {
   ];
 }
 
-export function findDocPage(slug: string | undefined): DocPage {
-  const key = trimAffixRuns(slug ?? '', '/');
-  return DOC_PAGES.find((page) => page.slug === key) ?? DOC_PAGES[0]!;
+function withoutMarkdownSuffix(slug: string): string {
+  return slug.replace(/\.md$/i, '');
+}
+
+export function findDocPage(slug: string | undefined): DocPage | null {
+  const key = withoutMarkdownSuffix(trimAffixRuns(slug ?? '', '/'));
+  return DOC_PAGES.find((page) => page.slug === key) ?? null;
 }
