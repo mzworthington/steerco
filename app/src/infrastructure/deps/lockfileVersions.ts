@@ -13,9 +13,17 @@ export function lockfilePackageVersions(lockfile: string, packageName: string): 
   const pattern = new RegExp(`^ {2}${packageName.replace('/', '\\/')}@([^:]+):$`, 'gm');
   return [
     ...new Set(
-      [...lockfile.matchAll(pattern)].map((match) => (match[1] ?? '').replace(/\(.*\)$/, '')),
+      [...lockfile.matchAll(pattern)].map((match) => stripPeerDependencySuffix(match[1] ?? '')),
     ),
   ];
+}
+
+function stripPeerDependencySuffix(version: string): string {
+  const suffix = version.indexOf('(');
+  if (suffix === -1 || !version.endsWith(')')) {
+    return version;
+  }
+  return version.slice(0, suffix);
 }
 
 export function isAtLeast(version: string, minimum: string): boolean {
