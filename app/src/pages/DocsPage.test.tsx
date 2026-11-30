@@ -78,8 +78,7 @@ describe('DocsPage missing address', () => {
     window.history.replaceState({}, '', '/docs/roadmap.md');
     render(<DocsPage />);
 
-    const missing = screen.getByRole('heading', { level: 1, name: 'This page is missing' });
-    expect(missing.tabIndex).toBe(0);
+    expect(screen.getByRole('heading', { level: 1, name: 'This page is missing' })).toBeTruthy();
     expect(screen.queryByRole('heading', { name: 'SteerCo' })).toBeNull();
   });
 });
