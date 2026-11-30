@@ -96,7 +96,7 @@ export function DocsPage() {
       <div className="docs-content">
         {publishedSlug === undefined ? (
           <div className="prose-docs">
-            <h1 tabIndex={0}>This page is missing</h1>
+            <h1>This page is missing</h1>
             <p>This address is not a published document.</p>
           </div>
         ) : page?.slug === 'design-system' ? (
