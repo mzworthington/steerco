@@ -531,6 +531,8 @@ describe('OrganisationPage', { timeout: 15_000 }, () => {
       </WorkspaceSessionProvider>,
     );
 
+    fireEvent.change(screen.getByLabelText(/as-of date/i), { target: { value: '2026-09-06' } });
+
     const planner = screen.getByTestId('organisation-planned-change');
     await user.selectOptions(within(planner).getByLabelText(/kind of change/i), 'capacity');
     await user.selectOptions(within(planner).getByLabelText(/^team$/i), 'team_storefront');
@@ -568,6 +570,8 @@ describe('OrganisationPage', { timeout: 15_000 }, () => {
         <OrganisationPage />
       </WorkspaceSessionProvider>,
     );
+
+    fireEvent.change(screen.getByLabelText(/as-of date/i), { target: { value: '2026-09-06' } });
 
     const planner = screen.getByTestId('organisation-planned-change');
     await user.selectOptions(within(planner).getByLabelText(/kind of change/i), 'relationship');
