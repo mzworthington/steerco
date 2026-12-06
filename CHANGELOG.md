@@ -1,10 +1,43 @@
 # Changelog
 
+## 2026-12-06
+
+### 🧰 Maintenance & Dependencies
+
+- *(deps)* Bump the npm-minor-patch group
+- *(deps)* Bump the npm-minor-patch group in /app with 12 updates
+
+## 2026-12-03
+
+### 🧰 Maintenance & Dependencies
+
+- Fix deps
+
+## 2026-11-30
+
+### 🚀 Features
+
+- Add voice
+
+### 🧰 Maintenance & Dependencies
+
+- Code styling
+
+### 🧪 Testing
+
+- *(docs)* Drop the tab-stop check on the missing page heading
+
 ## 2026-11-29
+
+### 🚀 Features
+
+- *(docs)* Add new ADRs and enhance DocsPage functionality
+- *(bets)* Cite ranked advice and open loop tickets (MZW-204)
 
 ### 🐛 Bug Fixes
 
 - Avoid super-linear peer suffix regex in lockfile versions
+- Drop duplicated lockfile and import-scan test blocks
 
 ### 🧰 Maintenance & Dependencies
 
