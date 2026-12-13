@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-07
+
+### 🐛 Bug Fixes
+
+- *(deps)* Override chrome-launcher >= 1.2.2 and glob >= 14.0.6
+
 ## 2026-12-06
 
 ### 🧰 Maintenance & Dependencies
