@@ -9,7 +9,10 @@ dist-ssr/
 .turbo/
 .cache/
 *.tsbuildinfo
-.waykit/
+.waykit/handover/
+.waykit/tdd-guard/
+.waykit/hooks/
+.waykit/loops-state.yaml
 
 # Test / quality artifacts
 coverage/
