@@ -1,5 +1,32 @@
 # Changelog
 
+## 2026-12-20
+
+### 🧰 Maintenance & Dependencies
+
+- *(deps)* Bump the npm-minor-patch group
+- *(deps)* Bump the npm-minor-patch group in /app with 13 updates (#124)
+- Auto-merge Dependabot development dependency PRs
+- *(deps)* Bump mermaid from 12.4.1 to 13.0.0 in /app (#125)
+- *(deps)* Bump posthog-js (#126)
+
+## 2026-12-15
+
+### 🐛 Bug Fixes
+
+- *(agents)* Keep the handshake to project notes
+
+### 🧰 Maintenance & Dependencies
+
+- *(hooks)* Check conventional subject before the slow pre-commit gate
+
+## 2026-12-13
+
+### 🧰 Maintenance & Dependencies
+
+- *(deps)* Bump the npm-minor-patch group
+- *(deps)* Bump the npm-minor-patch group in /app with 9 updates
+
 ## 2026-12-07
 
 ### 🐛 Bug Fixes
