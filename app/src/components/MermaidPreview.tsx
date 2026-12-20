@@ -16,7 +16,6 @@ async function getMermaid(): Promise<MermaidApi> {
       securityLevel: 'strict',
       flowchart: {
         useMaxWidth: true,
-        htmlLabels: true,
       },
     });
     return mermaid;
