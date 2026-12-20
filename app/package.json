@@ -32,7 +32,7 @@
     "@steerco/core": "workspace:*",
     "@xyflow/react": "13.1.0",
     "mermaid": "^13.0.0",
-    "posthog-js": "^1.464.2",
+    "posthog-js": "^1.465.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-markdown": "10.1.0",
