@@ -53,7 +53,7 @@ describe('pnpm lockfile Dependabot security pins', () => {
 
   it('resolves the October 2026 transitive advisories', () => {
     const pinned = [
-      ['undici', '7.30.1'],
+      ['undici', '8.10.2'],
       ['dompurify', '3.4.17'],
       ['fast-uri', '4.2.3'],
       ['serialize-javascript', '7.1.3'],
@@ -73,6 +73,13 @@ describe('pnpm lockfile Dependabot security pins', () => {
         `${name} resolved ${sameMajor.join(', ')}`,
       ).toBe(true);
     }
+
+    expect(
+      lockfilePackageVersions(lockfile, 'undici')
+        .filter((version) => version.split('.')[0] === '7')
+        .every((version) => isAtLeast(version, '7.30.1')),
+      'undici 7 stays on the GHSA-patched 7.30.1 line when it is still present',
+    ).toBe(true);
 
     expect(
       lockfilePackageVersions(lockfile, 'zod').every((version) => isAtLeast(version, '4.6.6')),
