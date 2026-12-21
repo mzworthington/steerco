@@ -33,3 +33,10 @@ jobs:
       wrangler-pages-project-from-hosting: true
       deploy: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.deploy_to_cloudflare) }}
     secrets: inherit
+
+  pipeline-scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Pipeline scripts
+        run: python3 -m unittest discover -s .github/scripts -p 'test_*.py'
