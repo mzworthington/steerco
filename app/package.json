@@ -41,8 +41,8 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
-    "@lhci/cli": "0.17.0",
-    "@playwright/test": "1.66.0",
+    "@lhci/cli": "0.18.0",
+    "@playwright/test": "1.66.1",
     "@tailwindcss/vite": "4.3.5",
     "@testing-library/dom": "10.4.2",
     "@testing-library/jest-dom": "8.0.0",
@@ -60,17 +60,17 @@
     "knip": "6.56.2",
     "lint-staged": "17.7.0",
     "oxlint": "1.98.0",
-    "playwright": "1.66.0",
+    "playwright": "1.66.1",
     "prettier": "3.10.3",
     "prettier-plugin-tailwindcss": "0.8.1",
     "tailwindcss": "4.3.5",
-    "typescript": "7.0.2",
+    "typescript": "7.1.2",
     "vite": "8.4.4",
     "vite-plugin-pwa": "2.0.0",
     "vitest": "5.1.2",
     "workbox-build": "7.4.1",
     "workbox-window": "7.4.1",
-    "wrangler": "4.175.0"
+    "wrangler": "4.176.0"
   },
   "lint-staged": {
     "**/*.{ts,tsx,js,jsx,mjs,cjs,json,md,yml,yaml,css,html}": [
