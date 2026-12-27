@@ -1,6 +1,19 @@
 # Changelog
 
+## 2026-12-21
+
+### 🧰 Maintenance & Dependencies
+
+- *(loops)* Let security updates cover transitive deps (#127)
+- *(deps-dev)* Bump the npm-dev-minor-patch group (#128)
+- *(deps)* Bump posthog-js in /app in the npm-prod-minor-patch group (#129)
+- Move Dependabot eligibility into a tested script
+
 ## 2026-12-20
+
+### 🚀 Features
+
+- *(loops)* Track quality-loop DSL and ignore session state
 
 ### 🧰 Maintenance & Dependencies
 
@@ -9,6 +22,8 @@
 - Auto-merge Dependabot development dependency PRs
 - *(deps)* Bump mermaid from 12.4.1 to 13.0.0 in /app (#125)
 - *(deps)* Bump posthog-js (#126)
+- Ignore backup files
+- Wk mcp update
 
 ## 2026-12-15
 
