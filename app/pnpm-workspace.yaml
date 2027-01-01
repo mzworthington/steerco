@@ -27,10 +27,10 @@ minimumReleaseAgeExclude:
   - '@puppeteer/browsers'
   - qs
   - get-uri
-  - glob@14.0.6 || 14.0.9
+  - glob@14.0.6 || 14.0.9 || 15.0.20
   - cross-spawn@7.1.0
   - minimatch@11.0.7 || 11.0.8 || 11.0.25
-  - ws@8.23.0
+  - ws@8.23.0 || 8.23.4
   - terser@5.51.3
 
 # Dependabot / transitive security pins (dev-tooling only).
@@ -59,15 +59,16 @@ overrides:
   '@puppeteer/browsers': '3.2.2'
   # GHSA-6pq8-jhm2-2vcw: comma arrayFormat throws through qs 6.16.0.
   qs: '>=6.16.1'
-  # GHSA-c2rc-mfgr-7g6v / GHSA-hp5p-9wvv-f553: keep glob >= 14.0.9.
+  # GHSA-w4g8-mp59-hhc3 / GHSA-ph72-6qx5-m2gq: keep glob >= 15.0.14.
   # Override chrome-launcher >= 1.2.2 so @lhci/cli drops rimraf 3 / glob 7.
   chrome-launcher: '>=1.2.2'
-  glob: 14.0.9
+  glob: 15.0.20
   # GHSA-p9q2-3w37-w9wr / cache-key advisories: keep minimatch 11 >= 11.0.25.
   'minimatch@10': '>=11.0.25'
   'minimatch@>=11.0.0 <11.0.25': '>=11.0.25'
   'cross-spawn@>=7.0.0 <7.1.0': '>=7.1.0'
-  'ws@>=8.0.0 <8.23.0': '>=8.23.0'
+  # GHSA-25qv-j4h4-x525 / GHSA-w7p6-25gg-jppr: keep ws >= 8.23.4.
+  'ws@>=8.0.0 <8.23.4': '>=8.23.4'
   # GHSA-gcqx-w48m-w2h4 has no release after 4.3.1. workbox-build pulls it
   # through @rollup/plugin-node-resolve.
   deepmerge: file:vendor/deepmerge
